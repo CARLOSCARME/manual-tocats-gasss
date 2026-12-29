@@ -1,0 +1,742 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Manual de Usuario · Tocats de gasss</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@500;700;800;900&display=swap" rel="stylesheet" />
+
+  <style>
+    /* ====== ESTÉTICA CÓMIC "JOE BAR TEAM" · TOCATS DE GASSS ====== */
+    :root {
+      --bg-page: #1c2026;
+      --bg-card: #1e1b18;
+      --bg-card-alt: #282420;
+      --text-main: #fff8e7;
+      --text-muted: #d6cbb5;
+      --accent: #ff5722;        /* Rojo/naranja competición */
+      --accent-yellow: #ffd000; /* Amarillo cómic */
+      --accent-blue: #00a8e8;   /* Azul casco */
+      --danger: #e62e2d;        /* Rojo peligro */
+      --ok: #2ecc71;            /* Verde semáforo */
+      --ink: #0a0a0a;           /* Tinta negra de viñeta */
+      --shadow-sm: 3px 3px 0px #0a0a0a;
+      --shadow-lg: 5px 5px 0px #0a0a0a;
+    }
+
+    body.light-theme {
+      --bg-page: #f3ead3;
+      --bg-card: #fff8e1;
+      --bg-card-alt: #f5ebc6;
+      --text-main: #111111;
+      --text-muted: #4a4235;
+    }
+
+    * {
+      box-sizing: border-box;
+      font-family: "Inter", "Trebuchet MS", "Segoe UI", Roboto, sans-serif;
+    }
+
+    body {
+      background-color: var(--bg-page);
+      color: var(--text-main);
+      background-image: radial-gradient(rgba(255, 208, 0, 0.08) 1px, transparent 1px);
+      background-size: 20px 20px;
+      transition: background-color 0.25s ease, color 0.25s ease;
+    }
+
+    body.light-theme {
+      background-image: radial-gradient(rgba(10, 10, 10, 0.07) 1px, transparent 1px);
+    }
+
+    /* Placa del club estilo cómic */
+    .comic-badge {
+      background: var(--accent-yellow);
+      color: #111;
+      border: 3px solid var(--ink);
+      box-shadow: var(--shadow-lg);
+      font-style: italic;
+      font-weight: 900;
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+    }
+
+    .checker-flag {
+      display: inline-block;
+      width: 24px;
+      height: 16px;
+      border: 2px solid #000;
+      background-image:
+        linear-gradient(45deg, #000 25%, transparent 25%),
+        linear-gradient(-45deg, #000 25%, transparent 25%),
+        linear-gradient(45deg, transparent 75%, #000 75%),
+        linear-gradient(-45deg, transparent 75%, #000 75%);
+      background-size: 8px 8px;
+      background-position: 0 0, 0 4px, 4px -4px, -4px 0px;
+      background-color: #fff;
+      flex-shrink: 0;
+    }
+
+    /* Viñetas / Tarjetas */
+    .comic-card {
+      background: var(--bg-card);
+      border: 3px solid var(--ink);
+      border-radius: 16px;
+      box-shadow: var(--shadow-lg);
+      overflow: hidden;
+    }
+
+    .comic-btn {
+      border: 2.5px solid var(--ink);
+      box-shadow: var(--shadow-sm);
+      border-radius: 12px;
+      font-weight: 900;
+      font-style: italic;
+      text-transform: uppercase;
+      transition: transform 0.1s ease, box-shadow 0.1s ease;
+      cursor: pointer;
+    }
+
+    .comic-btn:active {
+      transform: translate(2px, 2px);
+      box-shadow: 1px 1px 0px #0a0a0a;
+    }
+
+    .icon-tile {
+      background: var(--bg-card-alt);
+      border: 2.5px solid var(--ink);
+      border-radius: 12px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    /* Acordeón */
+    .accordion-content {
+      display: grid;
+      grid-template-rows: 0fr;
+      transition: grid-template-rows 0.25s ease-out;
+    }
+    .accordion-item.open .accordion-content {
+      grid-template-rows: 1fr;
+    }
+    .accordion-inner {
+      overflow: hidden;
+    }
+    .accordion-chevron {
+      transition: transform 0.25s ease;
+    }
+    .accordion-item.open .accordion-chevron {
+      transform: rotate(180deg);
+    }
+
+    /* Simulador de botones flotantes */
+    .sim-screen {
+      background:
+        linear-gradient(135deg, rgba(0, 168, 232, 0.14), rgba(255, 87, 34, 0.12)),
+        repeating-linear-gradient(0deg, rgba(255,255,255,0.04) 0 1px, transparent 1px 28px),
+        repeating-linear-gradient(90deg, rgba(255,255,255,0.04) 0 1px, transparent 1px 28px),
+        #181c22;
+      border: 3px solid var(--ink);
+      border-radius: 18px;
+      box-shadow: inset 0 0 24px rgba(0,0,0,0.6), var(--shadow-sm);
+      position: relative;
+      height: 290px;
+      overflow: hidden;
+      touch-action: none;
+      user-select: none;
+    }
+
+    .sim-fab {
+      width: 58px;
+      height: 58px;
+      border-radius: 999px;
+      border: 3px solid #000;
+      box-shadow: 0 4px 0 #000, 0 8px 16px rgba(0,0,0,0.5);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.45rem;
+      position: absolute;
+      cursor: grab;
+      user-select: none;
+      -webkit-user-select: none;
+      touch-action: none;
+    }
+    .sim-fab:active { cursor: grabbing; transform: scale(0.95); }
+
+    .sim-trash {
+      position: absolute;
+      bottom: 66px;
+      left: 50%;
+      transform: translateX(-50%) scale(0.9);
+      background: rgba(230, 46, 45, 0.95);
+      color: #fff;
+      border: 2.5px solid #000;
+      box-shadow: 0 3px 0 #000;
+      border-radius: 999px;
+      padding: 6px 14px;
+      font-size: 0.72rem;
+      font-weight: 900;
+      text-transform: uppercase;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.15s ease, transform 0.15s ease;
+    }
+    .sim-trash.visible { opacity: 1; transform: translateX(-50%) scale(1); }
+    .sim-trash.hover { background: #ff1e1e; transform: translateX(-50%) scale(1.1); }
+
+    .speed-fab-demo {
+      background: #1e1b18;
+      color: #ffd000;
+      font-style: italic;
+      font-weight: 900;
+      flex-direction: column;
+      line-height: 1;
+    }
+    .speed-fab-demo.over {
+      background: #e62e2d;
+      color: #fff;
+      animation: pulseDemo 0.9s infinite;
+    }
+    @keyframes pulseDemo {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0.72; }
+    }
+
+    /* Buscador */
+    .search-input {
+      background: var(--bg-card);
+      color: var(--text-main);
+      border: 3px solid var(--ink);
+      box-shadow: var(--shadow-sm);
+    }
+    .search-input::placeholder { color: var(--text-muted); }
+
+    /* Ocultar barra scroll en nav rápido */
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+  </style>
+</head>
+<body class="min-h-screen pb-14">
+
+  <!-- ====== CABECERA ====== -->
+  <header class="max-w-4xl mx-auto px-4 pt-6 pb-4">
+    <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
+      <div class="flex flex-col items-start gap-2">
+        <div class="comic-badge inline-flex items-center gap-2.5 px-4 py-2 rounded-xl text-base sm:text-xl">
+          <span class="checker-flag"></span>
+          <span>Tocats de gasss · Manual de Usuario</span>
+        </div>
+        <p class="text-sm sm:text-base font-bold opacity-90" style="color: var(--text-muted);">
+          Guía rápida e interactiva de <strong style="color: var(--accent-yellow);">MotoRuta (index_6_5.html)</strong> · Barra de solo iconos, botones flotantes y navegación en grupo.
+        </p>
+      </div>
+
+      <button id="theme-toggle" class="comic-btn self-start sm:self-center px-4 py-2.5 text-xs sm:text-sm flex items-center gap-2" style="background: var(--bg-card); color: var(--text-main);">
+        <span id="theme-ico">☀️</span>
+        <span id="theme-lbl">Modo claro</span>
+      </button>
+    </div>
+
+    <!-- ====== BUSCADOR Y NAVEGACIÓN RÁPIDA ====== -->
+    <div class="mt-5 flex flex-col gap-3">
+      <div class="relative">
+        <span class="absolute left-3.5 top-1/2 -translate-y-1/2 text-lg pointer-events-none">🔎</span>
+        <input
+          id="search-box"
+          type="text"
+          placeholder="Buscar función, icono o duda (ej. SOS, girar, GPX, flotantes, reserva)..."
+          class="search-input w-full rounded-xl py-3 pl-11 pr-10 text-sm sm:text-base font-bold outline-none focus:ring-2 focus:ring-yellow-400"
+        />
+        <button id="clear-search" class="hidden absolute right-3 top-1/2 -translate-y-1/2 text-lg font-black opacity-75 hover:opacity-100" title="Limpiar">✕</button>
+      </div>
+
+      <nav class="flex gap-2 overflow-x-auto no-scrollbar pb-1">
+        <a href="#sec-inicio" class="comic-btn whitespace-nowrap px-3 py-1.5 text-xs" style="background: var(--accent-yellow); color: #111;">🚀 Inicio</a>
+        <a href="#sec-utilidades" class="comic-btn whitespace-nowrap px-3 py-1.5 text-xs" style="background: var(--bg-card); color: var(--text-main);">🛠️ Utilidades</a>
+        <a href="#sec-acciones" class="comic-btn whitespace-nowrap px-3 py-1.5 text-xs" style="background: var(--accent-blue); color: #fff;">🎯 Acciones</a>
+        <a href="#sec-flotantes" class="comic-btn whitespace-nowrap px-3 py-1.5 text-xs" style="background: var(--accent); color: #fff;">🔘 Flotantes</a>
+        <a href="#sec-navegador" class="comic-btn whitespace-nowrap px-3 py-1.5 text-xs" style="background: var(--ok); color: #09150b;">🧭 Navegador</a>
+        <a href="#sec-grupo" class="comic-btn whitespace-nowrap px-3 py-1.5 text-xs" style="background: var(--danger); color: #fff;">👥 Grupo</a>
+        <a href="#sec-consejos" class="comic-btn whitespace-nowrap px-3 py-1.5 text-xs" style="background: var(--bg-card); color: var(--text-main);">💡 Consejos</a>
+      </nav>
+    </div>
+
+    <div id="search-empty" class="hidden mt-4 comic-card p-5 text-center font-bold" style="color: var(--accent-yellow);">
+      No hay resultados para esa búsqueda. Prueba con otra palabra (ej. "gasolinera", "voz", "peligro").
+    </div>
+  </header>
+
+  <!-- ====== CONTENIDO PRINCIPAL ====== -->
+  <main class="max-w-4xl mx-auto px-4 flex flex-col gap-5">
+
+    <!-- 1. PRIMEROS PASOS Y ACTIVACIÓN -->
+    <section id="sec-inicio" class="comic-card accordion-item open searchable-section">
+      <button type="button" class="accordion-trigger w-full flex items-center justify-between gap-3 px-5 py-4 text-left" style="background: var(--accent-yellow); color: #111; border-bottom: 3px solid #0a0a0a;">
+        <div class="flex items-center gap-2.5">
+          <span class="text-2xl">🚀</span>
+          <h2 class="text-base sm:text-lg font-black italic uppercase">1. Primeros pasos y activación</h2>
+        </div>
+        <span class="accordion-chevron text-xl font-black">▼</span>
+      </button>
+      <div class="accordion-content">
+        <div class="accordion-inner p-4 sm:p-5 grid sm:grid-cols-2 gap-3 text-sm sm:text-base">
+          <div class="icon-tile p-3.5 searchable-item">
+            <div class="font-black italic uppercase text-xs mb-1" style="color: var(--accent-yellow);">Paso 1 · Condiciones</div>
+            <p class="font-semibold">Acepta el aviso inicial de uso. Recuerda que el botón <strong>SOS</strong> avisa únicamente a tus compañeros de sala, <strong>no llama al 112</strong>.</p>
+          </div>
+          <div class="icon-tile p-3.5 searchable-item">
+            <div class="font-black italic uppercase text-xs mb-1" style="color: var(--accent-yellow);">Paso 2 · Código de acceso</div>
+            <p class="font-semibold">Introduce tu código de activación personal y pulsa <strong>Activar</strong>. Los administradores pueden entrar con el código maestro para generar códigos nuevos.</p>
+          </div>
+          <div class="icon-tile p-3.5 searchable-item">
+            <div class="font-black italic uppercase text-xs mb-1" style="color: var(--accent-blue);">Paso 3 · Permisos GPS</div>
+            <p class="font-semibold">Permite el acceso a la <strong>ubicación (GPS)</strong> y sensores de orientación para ver tu posición, velocidad real, inclinación y compañeros en mapa.</p>
+          </div>
+          <div class="icon-tile p-3.5 searchable-item">
+            <div class="font-black italic uppercase text-xs mb-1" style="color: var(--ok);">Paso 4 · Modo voz</div>
+            <p class="font-semibold">Al tocar la pantalla la primera vez se desbloquea el audio. Pulsa <strong>🔊</strong> para comprobar y activar las indicaciones por voz en ruta.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. BARRA INFERIOR DE SOLO ICONOS (UTILIDADES) -->
+    <section id="sec-utilidades" class="comic-card accordion-item open searchable-section">
+      <button type="button" class="accordion-trigger w-full flex items-center justify-between gap-3 px-5 py-4 text-left" style="background: var(--bg-card-alt); border-bottom: 3px solid #0a0a0a;">
+        <div class="flex items-center gap-2.5">
+          <span class="text-2xl">🛠️</span>
+          <h2 class="text-base sm:text-lg font-black italic uppercase">2. Barra inferior · Fila superior (Utilidades)</h2>
+        </div>
+        <span class="accordion-chevron text-xl font-black">▼</span>
+      </button>
+      <div class="accordion-content">
+        <div class="accordion-inner p-4 sm:p-5">
+          <p class="text-xs sm:text-sm font-bold mb-3" style="color: var(--text-muted);">
+            Toca cualquier punto del mapa para mostrar las barras (se ocultan solas a los 5 segundos). Todos los botones muestran <strong>solo icono</strong> para usarlos mejor con guantes y evitar menús de selección en Android.
+          </p>
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3 text-sm">
+            <div class="icon-tile p-3 flex items-start gap-3 searchable-item">
+              <span class="text-2xl shrink-0">🔊</span>
+              <div><strong>Voz (TTS)</strong><p class="text-xs opacity-85">Activa o silencia las indicaciones por voz (giros, peligro, reserva).</p></div>
+            </div>
+            <div class="icon-tile p-3 flex items-start gap-3 searchable-item">
+              <span class="text-2xl shrink-0">📐</span>
+              <div><strong>Inclinación y telemetría</strong><p class="text-xs opacity-85">Ángulo en curva, pico máximo, velocidad máxima/media y calibración a 0°.</p></div>
+            </div>
+            <div class="icon-tile p-3 flex items-start gap-3 searchable-item">
+              <span class="text-2xl shrink-0">⛽</span>
+              <div><strong>Consumo y autonomía</strong><p class="text-xs opacity-85">Litros restantes, aviso de reserva y registro de repostajes reales.</p></div>
+            </div>
+            <div class="icon-tile p-3 flex items-start gap-3 searchable-item">
+              <span class="text-2xl shrink-0">🍴</span>
+              <div><strong>Bares y sitios</strong><p class="text-xs opacity-85">Puntos guardados con enlace directo a Maps, Waze o navegar en la app.</p></div>
+            </div>
+            <div class="icon-tile p-3 flex items-start gap-3 searchable-item">
+              <span class="text-2xl shrink-0">☁️</span>
+              <div><strong>Mapas offline</strong><p class="text-xs opacity-85">Descarga la zona visible del mapa para seguir viendo carreteras sin cobertura.</p></div>
+            </div>
+            <div class="icon-tile p-3 flex items-start gap-3 searchable-item">
+              <span class="text-2xl shrink-0">🗺️</span>
+              <div><strong>Gasolineras cercanas</strong><p class="text-xs opacity-85">Abre búsqueda rápida de gasolineras alrededor de tu posición en Maps.</p></div>
+            </div>
+            <div class="icon-tile p-3 flex items-start gap-3 searchable-item">
+              <span class="text-2xl shrink-0">📱</span>
+              <div><strong>Pantalla encendida (WakeLock)</strong><p class="text-xs opacity-85">Evita que el móvil se apague o bloquee mientras conduces.</p></div>
+            </div>
+            <div class="icon-tile p-3 flex items-start gap-3 searchable-item">
+              <span class="text-2xl shrink-0">🗺️/🛰️</span>
+              <div><strong>Capa calle / satélite</strong><p class="text-xs opacity-85">Alterna al instante entre mapa de carreteras y vista satélite.</p></div>
+            </div>
+            <div class="icon-tile p-3 flex items-start gap-3 searchable-item">
+              <span class="text-2xl shrink-0">🔋</span>
+              <div><strong>Solo lectura / ahorro</strong><p class="text-xs opacity-85">Oculta botones secundarios para ahorrar batería en rutas largas.</p></div>
+            </div>
+            <div class="icon-tile p-3 flex items-start gap-3 searchable-item" style="border-color: var(--accent-yellow);">
+              <span class="text-2xl shrink-0">🔄</span>
+              <div><strong>Girar mapa 90° <span class="text-[10px] px-1.5 py-0.5 rounded bg-yellow-400 text-black font-black">NUEVO</span></strong><p class="text-xs opacity-85">Ahora integrado en la barra inferior. Gira la orientación del mapa manualmente.</p></div>
+            </div>
+            <div class="icon-tile p-3 flex items-start gap-3 searchable-item">
+              <span class="text-2xl shrink-0">☀️/🌙</span>
+              <div><strong>Tema claro / oscuro</strong><p class="text-xs opacity-85">Adapta la interfaz a conducción diurna o nocturna.</p></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. BARRA INFERIOR DE ACCIONES PRINCIPALES -->
+    <section id="sec-acciones" class="comic-card accordion-item open searchable-section">
+      <button type="button" class="accordion-trigger w-full flex items-center justify-between gap-3 px-5 py-4 text-left" style="background: var(--accent-blue); color: #fff; border-bottom: 3px solid #0a0a0a;">
+        <div class="flex items-center gap-2.5">
+          <span class="text-2xl">🎯</span>
+          <h2 class="text-base sm:text-lg font-black italic uppercase">3. Barra inferior · Acciones principales</h2>
+        </div>
+        <span class="accordion-chevron text-xl font-black">▼</span>
+      </button>
+      <div class="accordion-content">
+        <div class="accordion-inner p-4 sm:p-5 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3 text-sm">
+          <div class="icon-tile p-3 flex items-start gap-3 searchable-item">
+            <span class="text-2xl shrink-0">🎯</span>
+            <div><strong>Centrar</strong><p class="text-xs opacity-85">Vuelve a centrar el mapa en tu moto y reactiva el seguimiento automático.</p></div>
+          </div>
+          <div class="icon-tile p-3 flex items-start gap-3 searchable-item">
+            <span class="text-2xl shrink-0">🗺️</span>
+            <div><strong>Cargar GPX</strong><p class="text-xs opacity-85">Importa una ruta desde el móvil y la dibuja en magenta en el mapa.</p></div>
+          </div>
+          <div class="icon-tile p-3 flex items-start gap-3 searchable-item">
+            <span class="text-2xl shrink-0">👥</span>
+            <div><strong>Grupo y sala</strong><p class="text-xs opacity-85">Configura tu nombre, sala, alertas de distancia, enlace familia y ruta compartida.</p></div>
+          </div>
+          <div class="icon-tile p-3 flex items-start gap-3 searchable-item">
+            <span class="text-2xl shrink-0">⏺️</span>
+            <div><strong>Grabar ruta GPX</strong><p class="text-xs opacity-85">Graba tu recorrido (pulsa otra vez para detener y descargar el archivo GPX).</p></div>
+          </div>
+          <div class="icon-tile p-3 flex items-start gap-3 searchable-item">
+            <span class="text-2xl shrink-0">🧭</span>
+            <div><strong>Modo Navegador</strong><p class="text-xs opacity-85">Gira el mapa según tu rumbo y activa indicaciones de giro paso a paso.</p></div>
+          </div>
+          <div class="icon-tile p-3 flex items-start gap-3 searchable-item">
+            <span class="text-2xl shrink-0">🗑️</span>
+            <div><strong>Borrar ruta</strong><p class="text-xs opacity-85">Limpia la ruta GPX o el destino actual del mapa.</p></div>
+          </div>
+          <div class="icon-tile p-3 flex items-start gap-3 searchable-item" style="background: rgba(255, 208, 0, 0.14);">
+            <span class="text-2xl shrink-0">⚠️</span>
+            <div><strong>Peligro / SOS</strong><p class="text-xs opacity-85"><strong>1 toque:</strong> avisa de peligro en la ruta.<br><strong>Mantener 3s:</strong> envía alerta SOS.</p></div>
+          </div>
+          <div class="icon-tile p-3 flex items-start gap-3 searchable-item" style="background: rgba(0, 168, 232, 0.14);">
+            <span class="text-2xl shrink-0">☕</span>
+            <div><strong>Solicitar parada</strong><p class="text-xs opacity-85">Envía aviso al grupo para parar a tomar café, descansar o repostar.</p></div>
+          </div>
+          <div class="icon-tile p-3 flex items-start gap-3 searchable-item" style="background: rgba(230, 46, 45, 0.16);">
+            <span class="text-2xl shrink-0">🚨</span>
+            <div><strong>Alerta SOS</strong><p class="text-xs opacity-85">Abre el panel para enviar o desactivar la alerta SOS de emergencia en sala.</p></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. BOTONES FLOTANTES ARRASTRABLES + SIMULADOR -->
+    <section id="sec-flotantes" class="comic-card accordion-item open searchable-section">
+      <button type="button" class="accordion-trigger w-full flex items-center justify-between gap-3 px-5 py-4 text-left" style="background: var(--accent); color: #fff; border-bottom: 3px solid #0a0a0a;">
+        <div class="flex items-center gap-2.5">
+          <span class="text-2xl">🔘</span>
+          <h2 class="text-base sm:text-lg font-black italic uppercase">4. Botones flotantes arrastrables (Redondas)</h2>
+        </div>
+        <span class="accordion-chevron text-xl font-black">▼</span>
+      </button>
+      <div class="accordion-content">
+        <div class="accordion-inner p-4 sm:p-5 flex flex-col gap-4">
+          <div class="grid sm:grid-cols-2 gap-3 text-sm">
+            <div class="icon-tile p-3.5 searchable-item">
+              <div class="font-black italic uppercase text-xs mb-1" style="color: var(--accent-yellow);">✨ Sin texto y sin bloqueos</div>
+              <p>Todos los iconos de la barra inferior y redondas flotantes están limpios (solo emoji) y bloquean la selección de texto en Android para que la pulsación larga <strong>nunca</strong> abra el menú de copiar/pegar.</p>
+            </div>
+            <div class="icon-tile p-3.5 searchable-item">
+              <div class="font-black italic uppercase text-xs mb-1" style="color: var(--accent-yellow);">➕ Crear una redonda</div>
+              <p>Mantén pulsado <strong>0,35 segundos</strong> cualquier botón de la barra inferior → aparecerá su leyenda/vista previa → arrástralo hacia el mapa y suéltalo para fijarlo.</p>
+            </div>
+            <div class="icon-tile p-3.5 searchable-item">
+              <div class="font-black italic uppercase text-xs mb-1" style="color: var(--danger);">🗑️ Mover y borrar</div>
+              <p>Puedes mover cualquier redonda a la esquina que te sea más cómoda. Para quitarla, arrástrala hacia la <strong>papelera roja</strong> que aparece abajo.</p>
+            </div>
+            <div class="icon-tile p-3.5 searchable-item">
+              <div class="font-black italic uppercase text-xs mb-1" style="color: var(--accent-blue);">🏁 Redonda de velocidad</div>
+              <p>La redonda de <strong>KM/H</strong> también se puede arrastrar libremente y se pone <strong style="color: var(--danger);">roja parpadeando</strong> si superas el límite genérico de la vía.</p>
+            </div>
+          </div>
+
+          <!-- Simulador interactivo -->
+          <div class="mt-1">
+            <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+              <span class="text-xs font-black italic uppercase" style="color: var(--accent-yellow);">🎮 Pruébalo aquí · Simulador de redondas flotantes</span>
+              <button id="sim-toggle-speed" type="button" class="comic-btn px-2.5 py-1 text-[11px]" style="background: var(--bg-card-alt); color: var(--text-main);">Simular exceso de velocidad</button>
+            </div>
+            <div id="sim-screen" class="sim-screen">
+              <div class="absolute top-3 left-3 text-[11px] font-bold px-2.5 py-1 rounded-lg bg-black/60 border border-white/20 text-yellow-300 pointer-events-none">
+                Arrastra las redondas o pulsa abajo para añadir
+              </div>
+
+              <!-- Redonda velocidad -->
+              <div id="sim-speed" class="sim-fab speed-fab-demo" style="left: 16px; top: 68px;" title="Velocidad arrastrable">
+                <span id="sim-spd-val" class="text-lg">84</span>
+                <span class="text-[8px] opacity-80">KM/H</span>
+              </div>
+
+              <!-- Redonda peligro por defecto -->
+              <div class="sim-fab" data-removable="1" style="right: 16px; top: 68px; background: #ffd000; color: #111;" title="Peligro">⚠️</div>
+
+              <!-- Papelera -->
+              <div id="sim-trash" class="sim-trash">🗑️ Soltar para quitar</div>
+
+              <!-- Barra inferior simulada -->
+              <div class="absolute bottom-2.5 left-2.5 right-2.5 flex justify-center gap-2">
+                <button type="button" class="sim-add w-12 h-11 rounded-xl border-2 border-black bg-[#282420] text-xl shadow-[2px_2px_0_#000] active:translate-y-0.5" data-ico="☕" data-bg="#00a8e8" data-lbl="Parada">☕</button>
+                <button type="button" class="sim-add w-12 h-11 rounded-xl border-2 border-black bg-[#282420] text-xl shadow-[2px_2px_0_#000] active:translate-y-0.5" data-ico="🔄" data-bg="#282420" data-lbl="Girar">🔄</button>
+                <button type="button" class="sim-add w-12 h-11 rounded-xl border-2 border-black bg-[#282420] text-xl shadow-[2px_2px_0_#000] active:translate-y-0.5" data-ico="🧭" data-bg="#00a8e8" data-lbl="Navegar">🧭</button>
+                <button type="button" class="sim-add w-12 h-11 rounded-xl border-2 border-black bg-[#282420] text-xl shadow-[2px_2px_0_#000] active:translate-y-0.5" data-ico="🚨" data-bg="#e62e2d" data-lbl="SOS">🚨</button>
+              </div>
+            </div>
+            <p id="sim-feedback" class="text-xs font-bold mt-2 text-center" style="color: var(--text-muted);">Toca un icono inferior para añadirlo al mapa y arrástralo hacia la papelera roja para quitarlo.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. MODO NAVEGADOR Y GESTOS -->
+    <section id="sec-navegador" class="comic-card accordion-item open searchable-section">
+      <button type="button" class="accordion-trigger w-full flex items-center justify-between gap-3 px-5 py-4 text-left" style="background: var(--ok); color: #09150b; border-bottom: 3px solid #0a0a0a;">
+        <div class="flex items-center gap-2.5">
+          <span class="text-2xl">🧭</span>
+          <h2 class="text-base sm:text-lg font-black italic uppercase">5. Modo Navegador y Gestos</h2>
+        </div>
+        <span class="accordion-chevron text-xl font-black">▼</span>
+      </button>
+      <div class="accordion-content">
+        <div class="accordion-inner p-4 sm:p-5 grid sm:grid-cols-2 gap-3 text-sm">
+          <div class="icon-tile p-3.5 searchable-item">
+            <div class="font-black italic uppercase text-xs mb-1" style="color: var(--ok);">🧭 Rumbo GPS real</div>
+            <p>El mapa gira suavemente siguiendo tu dirección de circulación (evita vacilaciones parado) y adapta el zoom según la proximidad de curvas o rotondas.</p>
+          </div>
+          <div class="icon-tile p-3.5 searchable-item">
+            <div class="font-black italic uppercase text-xs mb-1" style="color: var(--danger);">🚦 Límite genérico visual</div>
+            <p>Estima el tipo de vía en España (<strong>50 / 90 / 120 km/h</strong>) y marca el velocímetro en rojo si lo superas, sin interrumpir con avisos de voz molestos.</p>
+          </div>
+          <div class="icon-tile p-3.5 searchable-item">
+            <div class="font-black italic uppercase text-xs mb-1" style="color: var(--accent-yellow);">🗣️ Giros por voz</div>
+            <p>Cuando tienes un GPX cargado o navegas hacia un bar/punto, la app calcula el enlace por carretera y te canta los giros con antelación.</p>
+          </div>
+          <div class="icon-tile p-3.5 searchable-item">
+            <div class="font-black italic uppercase text-xs mb-1" style="color: var(--accent-blue);">✌️ Gestos con dos dedos</div>
+            <p>En modo navegador puedes pellizcar para hacer <strong>zoom</strong> y girar el mapa con dos dedos. La lista compacta de moteros aparece abajo a la derecha.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. FUNCIONES EN GRUPO -->
+    <section id="sec-grupo" class="comic-card accordion-item open searchable-section">
+      <button type="button" class="accordion-trigger w-full flex items-center justify-between gap-3 px-5 py-4 text-left" style="background: var(--danger); color: #fff; border-bottom: 3px solid #0a0a0a;">
+        <div class="flex items-center gap-2.5">
+          <span class="text-2xl">👥</span>
+          <h2 class="text-base sm:text-lg font-black italic uppercase">6. Funciones en Grupo</h2>
+        </div>
+        <span class="accordion-chevron text-xl font-black">▼</span>
+      </button>
+      <div class="accordion-content">
+        <div class="accordion-inner p-4 sm:p-5 grid sm:grid-cols-2 lg:grid-cols-3 gap-3 text-sm">
+          <div class="icon-tile p-3 searchable-item">
+            <strong>Sala compartida y anti-duplicados</strong>
+            <p class="text-xs opacity-85 mt-1">Todos los miembros de la misma sala se ven en tiempo real. La app limpia automáticamente registros duplicados del mismo dispositivo.</p>
+          </div>
+          <div class="icon-tile p-3 searchable-item">
+            <strong>Compañero descolgado</strong>
+            <p class="text-xs opacity-85 mt-1">Alerta configurable por distancia (por defecto 1000 m) si alguien del grupo se queda atrás, y avisa cuando vuelve a enlazar.</p>
+          </div>
+          <div class="icon-tile p-3 searchable-item">
+            <strong>Fuera de ruta (&gt;500 m)</strong>
+            <p class="text-xs opacity-85 mt-1">Si tú o un compañero os salís más de 500 m del track GPX, salta el aviso visual y por voz en la sala.</p>
+          </div>
+          <div class="icon-tile p-3 searchable-item">
+            <strong>Reserva de gasolina</strong>
+            <p class="text-xs opacity-85 mt-1">Cuando tu autonomía baja del umbral fijado, la app avisa a todo el grupo para que busquéis gasolinera juntos.</p>
+          </div>
+          <div class="icon-tile p-3 searchable-item">
+            <strong>Peligro y parada</strong>
+            <p class="text-xs opacity-85 mt-1">Avisos instantáneos con <strong>⚠️</strong> (peligro en calzada) y <strong>☕</strong> (solicitud de parada para café o descanso).</p>
+          </div>
+          <div class="icon-tile p-3 searchable-item">
+            <strong>Enlace Familia</strong>
+            <p class="text-xs opacity-85 mt-1">Copia un enlace de solo lectura desde el menú de Grupo para que tu familia siga únicamente tu moto desde cualquier navegador.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 7. PREGUNTAS RÁPIDAS / CONSEJOS -->
+    <section id="sec-consejos" class="comic-card accordion-item open searchable-section">
+      <button type="button" class="accordion-trigger w-full flex items-center justify-between gap-3 px-5 py-4 text-left" style="background: var(--bg-card-alt); border-bottom: 3px solid #0a0a0a;">
+        <div class="flex items-center gap-2.5">
+          <span class="text-2xl">💡</span>
+          <h2 class="text-base sm:text-lg font-black italic uppercase">7. Preguntas rápidas y consejos en moto</h2>
+        </div>
+        <span class="accordion-chevron text-xl font-black">▼</span>
+      </button>
+      <div class="accordion-content">
+        <div class="accordion-inner p-4 sm:p-5 flex flex-col gap-3 text-sm">
+          <div class="icon-tile p-3.5 searchable-item">
+            <div class="font-black" style="color: var(--accent-yellow);">🧤 ¿Cómo hacerla más cómoda con guantes?</div>
+            <p class="mt-1 opacity-90">Fija como redondas flotantes únicamente los 2 o 3 botones que más uses en marcha (por ejemplo <strong>⚠️ Peligro</strong>, <strong>☕ Parada</strong> y <strong>🔄 Girar</strong>) en los laterales del móvil.</p>
+          </div>
+          <div class="icon-tile p-3.5 searchable-item">
+            <div class="font-black" style="color: var(--accent-blue);">🔋 ¿Cómo ahorrar batería en rutas de todo el día?</div>
+            <p class="mt-1 opacity-90">Activa el modo <strong>Solo lectura (🔋)</strong>, usa el tema oscuro si tienes pantalla OLED y descarga antes el mapa en <strong>Offline (☁️)</strong> para evitar consumo extra de datos en zonas de montaña.</p>
+          </div>
+          <div class="icon-tile p-3.5 searchable-item">
+            <div class="font-black" style="color: var(--ok);">🗺️ ¿Pierdo la ruta si se cierra la app?</div>
+            <p class="mt-1 opacity-90">No. MotoRuta guarda y recupera automáticamente la última ruta GPX cargada al volver a abrir la aplicación.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="max-w-4xl mx-auto px-4 mt-8 text-center text-xs font-bold opacity-75">
+    Tocats de gasss · Manual web interactivo basado en <code>index_6_5.html</code> · Conduce siempre con precaución 🏁
+  </footer>
+
+  <script>
+    // ====== TEMA CLARO / OSCURO ======
+    const themeToggle = document.getElementById("theme-toggle");
+    const themeIco = document.getElementById("theme-ico");
+    const themeLbl = document.getElementById("theme-lbl");
+
+    themeToggle.addEventListener("click", () => {
+      document.body.classList.toggle("light-theme");
+      const isLight = document.body.classList.contains("light-theme");
+      themeIco.textContent = isLight ? "🌙" : "☀️";
+      themeLbl.textContent = isLight ? "Modo oscuro" : "Modo claro";
+    });
+
+    // ====== ACORDEÓN ======
+    document.querySelectorAll(".accordion-trigger").forEach(btn => {
+      btn.addEventListener("click", () => {
+        btn.closest(".accordion-item").classList.toggle("open");
+      });
+    });
+
+    // ====== BUSCADOR EN TIEMPO REAL ======
+    const searchBox = document.getElementById("search-box");
+    const clearSearch = document.getElementById("clear-search");
+    const searchEmpty = document.getElementById("search-empty");
+    const sections = [...document.querySelectorAll(".searchable-section")];
+
+    function runSearch() {
+      const q = searchBox.value.trim().toLowerCase();
+      clearSearch.classList.toggle("hidden", !q);
+      let visibleSections = 0;
+
+      sections.forEach(sec => {
+        const items = [...sec.querySelectorAll(".searchable-item")];
+        if (!q) {
+          sec.classList.remove("hidden");
+          items.forEach(it => it.classList.remove("hidden"));
+          visibleSections++;
+          return;
+        }
+        const sectionTitleMatch = sec.querySelector("h2")?.textContent.toLowerCase().includes(q);
+        let matchedAny = sectionTitleMatch;
+
+        items.forEach(it => {
+          const hit = sectionTitleMatch || it.textContent.toLowerCase().includes(q);
+          it.classList.toggle("hidden", !hit);
+          if (hit) matchedAny = true;
+        });
+
+        sec.classList.toggle("hidden", !matchedAny);
+        if (matchedAny) {
+          sec.classList.add("open");
+          visibleSections++;
+        }
+      });
+
+      searchEmpty.classList.toggle("hidden", visibleSections > 0);
+    }
+
+    searchBox.addEventListener("input", runSearch);
+    clearSearch.addEventListener("click", () => {
+      searchBox.value = "";
+      runSearch();
+      searchBox.focus();
+    });
+
+    // ====== SIMULADOR DE REDONDAS FLOTANTES ======
+    const simScreen = document.getElementById("sim-screen");
+    const simTrash = document.getElementById("sim-trash");
+    const simFeedback = document.getElementById("sim-feedback");
+    const simSpeed = document.getElementById("sim-speed");
+    const simSpdVal = document.getElementById("sim-spd-val");
+    const simToggleSpeed = document.getElementById("sim-toggle-speed");
+    let overDemo = false;
+
+    simToggleSpeed.addEventListener("click", () => {
+      overDemo = !overDemo;
+      simSpeed.classList.toggle("over", overDemo);
+      simSpdVal.textContent = overDemo ? "104" : "84";
+      simToggleSpeed.textContent = overDemo ? "Volver a velocidad normal" : "Simular exceso de velocidad";
+    });
+
+    function makeSimFabDraggable(fab) {
+      let dragging = false, startX = 0, startY = 0, origL = 0, origT = 0;
+      const removable = fab.dataset.removable === "1";
+
+      fab.addEventListener("pointerdown", (e) => {
+        e.stopPropagation();
+        fab.setPointerCapture(e.pointerId);
+        const sr = simScreen.getBoundingClientRect();
+        const fr = fab.getBoundingClientRect();
+        dragging = true;
+        startX = e.clientX;
+        startY = e.clientY;
+        origL = fr.left - sr.left;
+        origT = fr.top - sr.top;
+        fab.style.right = "auto";
+        if (removable) simTrash.classList.add("visible");
+      });
+
+      fab.addEventListener("pointermove", (e) => {
+        if (!dragging) return;
+        const sr = simScreen.getBoundingClientRect();
+        const newL = Math.max(6, Math.min(sr.width - fab.offsetWidth - 6, origL + (e.clientX - startX)));
+        const newT = Math.max(6, Math.min(sr.height - fab.offsetHeight - 6, origT + (e.clientY - startY)));
+        fab.style.left = newL + "px";
+        fab.style.top = newT + "px";
+
+        if (removable) {
+          const tr = simTrash.getBoundingClientRect();
+          const overTrash = e.clientY >= tr.top - 16 && e.clientX >= tr.left - 20 && e.clientX <= tr.right + 20;
+          simTrash.classList.toggle("hover", overTrash);
+        }
+      });
+
+      function end(e) {
+        if (!dragging) return;
+        dragging = false;
+        try { fab.releasePointerCapture(e.pointerId); } catch (_) {}
+        if (removable) {
+          const isHover = simTrash.classList.contains("hover");
+          simTrash.classList.remove("visible", "hover");
+          if (isHover) {
+            fab.remove();
+            simFeedback.textContent = "Redonda eliminada en la papelera roja.";
+          }
+        }
+      }
+      fab.addEventListener("pointerup", end);
+      fab.addEventListener("pointercancel", end);
+    }
+
+    simScreen.querySelectorAll(".sim-fab").forEach(makeSimFabDraggable);
+
+    document.querySelectorAll(".sim-add").forEach(btn => {
+      btn.addEventListener("click", () => {
+        const fab = document.createElement("div");
+        fab.className = "sim-fab";
+        fab.dataset.removable = "1";
+        fab.textContent = btn.dataset.ico;
+        fab.style.background = btn.dataset.bg;
+        fab.style.color = btn.dataset.bg === "#ffd000" ? "#111" : "#fff";
+        fab.style.left = Math.round(95 + Math.random() * 110) + "px";
+        fab.style.top = Math.round(58 + Math.random() * 90) + "px";
+        simScreen.appendChild(fab);
+        makeSimFabDraggable(fab);
+        simFeedback.textContent = `Añadida redonda "${btn.dataset.lbl}". Arrástrala por el mapa o a la papelera.`;
+      });
+    });
+  </script>
+</body>
+</html>
